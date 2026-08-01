@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TaskFlow</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="logo">
+          <i class="fas fa-bolt"></i>
+          <span>TaskFlow</span>
+        </div>
+        <button class="collapse-btn" id="collapseBtn">
+          <i class="fas fa-bars"></i>
+        </button>
+      </div>
+
+      <div class="sidebar-stats">
+        <div class="stat-card">
+          <span class="stat-number" id="totalTasks">0</span>
+          <span class="stat-label">Total</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-number" id="completedTasks">0</span>
+          <span class="stat-label">Done</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-number" id="pendingTasks">0</span>
+          <span class="stat-label">Pending</span>
+        </div>
+      </div>
+
+      <div class="sidebar-section">
+        <h3 class="sidebar-title"><i class="fas fa-filter"></i> Filter by</h3>
+        
+        <div class="filter-group">
+          <label class="filter-label">Priority</label>
+          <div class="filter-chips" id="priorityFilters">
+            <button class="chip active" data-filter="all-priority">All</button>
+            <button class="chip chip-low" data-filter="low">Low</button>
+            <button class="chip chip-medium" data-filter="medium">Med</button>
+            <button class="chip chip-high" data-filter="high">High</button>
+            <button class="chip chip-critical" data-filter="critical">Crit</button>
+          </div>
+        </div>
+
+        <div class="filter-group">
+          <label class="filter-label">Category</label>
+          <div class="filter-chips" id="categoryFilters">
+            <button class="chip active" data-filter="all-category">All</button>
+            <button class="chip" data-filter="Work"><i class="fas fa-briefcase"></i> Work</button>
+            <button class="chip" data-filter="Personal"><i class="fas fa-user"></i> Personal</button>
+            <button class="chip" data-filter="Health"><i class="fas fa-heart"></i> Health</button>
+            <button class="chip" data-filter="Finance"><i class="fas fa-coins"></i> Finance</button>
+            <button class="chip" data-filter="Education"><i class="fas fa-graduation-cap"></i> Edu</button>
+            <button class="chip" data-filter="Shopping"><i class="fas fa-cart-shopping"></i> Shop</button>
+            <button class="chip" data-filter="Other"><i class="fas fa-ellipsis"></i> Other</button>
+          </div>
+        </div>
+        
+        <div class="filter-group">
+          <label class="filter-label">Status</label>
+          <div class="filter-chips" id="statusFilters">
+            <button class="chip active" data-filter="all-status">All</button>
+            <button class="chip" data-filter="pending">Active</button>
+            <button class="chip" data-filter="completed">Done</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="sidebar-section theme-section">
+        <h3 class="sidebar-title"><i class="fas fa-palette"></i> Theme</h3>
+        <div class="theme-options" id="themeOptions">
+          <button class="theme-btn" data-theme="dark" title="Dark"><i class="fas fa-moon"></i></button>
+          <button class="theme-btn" data-theme="light" title="Light"><i class="fas fa-sun"></i></button>
+          <button class="theme-btn" data-theme="ocean" title="Ocean"><i class="fas fa-water"></i></button>
+          <button class="theme-btn" data-theme="sunset" title="Sunset"><i class="fas fa-sunset"></i></button>
+          <button class="theme-btn" data-theme="forest" title="Forest"><i class="fas fa-leaf"></i></button>
+        </div>
+      </div>
+
+      <button class="clear-btn" id="clearCompletedBtn">
+        <i class="fas fa-trash-can"></i> Clear Completed
+      </button>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <header class="main-header">
+        <div class="header-left">
+          <h1 id="greeting">Good Morning</h1>
+          <p class="header-subtitle" id="dateDisplay"></p>
+        </div>
+        <div class="header-right">
+          <div class="search-box">
+            <i class="fas fa-search"></i>
+            <input type="text" id="searchInput" placeholder="Search tasks..." />
+          </div>
+        </div>
+      </header>
+
+      <!-- Tab Navigation -->
+      <div class="tab-nav" id="tabNav">
+        <button class="tab-btn active" data-tab="tasks"><i class="fas fa-list-check"></i> Tasks</button>
+        <button class="tab-btn" data-tab="report"><i class="fas fa-chart-simple"></i> Report</button>
+      </div>
+
+      <!-- Pomodoro Timer -->
+      <section class="pomodoro-section" id="pomodoroSection">
+        <div class="pomodoro-card">
+          <div class="pomodoro-left">
+            <div class="pomodoro-timer-container">
+              <svg class="pomodoro-ring" viewBox="0 0 200 200">
+                <circle class="ring-bg" cx="100" cy="100" r="88"/>
+                <circle class="ring-progress" id="ringProgress" cx="100" cy="100" r="88"
+                  stroke-dasharray="553" stroke-dashoffset="0"/>
+              </svg>
+              <div class="pomodoro-time">
+                <span id="timerDisplay">25:00</span>
+              </div>
+              <div class="pomodoro-phase" id="phaseDisplay">Focus</div>
+            </div>
+          </div>
+          <div class="pomodoro-right">
+            <div class="pomodoro-header">
+              <h2><i class="fas fa-clock"></i> Pomodoro</h2>
+              <div class="pomodoro-cycle-info">
+                <span id="sessionCount">#0</span>
+                <span class="cycle-sep">·</span>
+                <span id="pomodoroTaskName" class="pomodoro-task-name">No task selected</span>
+              </div>
+            </div>
+            <div class="pomodoro-presets">
+              <button class="preset-btn active" data-minutes="25">Focus</button>
+              <button class="preset-btn" data-minutes="5">Short Break</button>
+              <button class="preset-btn" data-minutes="15">Long Break</button>
+            </div>
+            <div class="pomodoro-controls">
+              <button class="pomodoro-btn pomodoro-start" id="pomodoroStartBtn">
+                <i class="fas fa-play"></i> Start
+              </button>
+              <button class="pomodoro-btn pomodoro-pause" id="pomodoroPauseBtn" style="display:none">
+                <i class="fas fa-pause"></i> Pause
+              </button>
+              <button class="pomodoro-btn pomodoro-reset" id="pomodoroResetBtn">
+                <i class="fas fa-undo"></i>
+              </button>
+              <button class="pomodoro-btn pomodoro-skip" id="pomodoroSkipBtn">
+                <i class="fas fa-forward-step"></i>
+              </button>
+            </div>
+            <div class="pomodoro-stats-row">
+              <span><i class="fas fa-check-circle"></i> Sessions: <strong id="completedSessions">0</strong></span>
+              <span><i class="fas fa-clock"></i> Total: <strong id="totalFocusMinutes">0</strong>m</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Add Task Form -->
+      <section class="add-task-section">
+        <form class="task-form" id="taskForm">
+          <div class="form-row">
+            <input type="text" id="taskInput" placeholder="What do you need to do?" autocomplete="off" required />
+          </div>
+          <div class="form-row form-options">
+            <div class="select-group">
+              <label for="prioritySelect"><i class="fas fa-flag"></i> Priority</label>
+              <select id="prioritySelect">
+                <option value="low">🟢 Low</option>
+                <option value="medium" selected>🟡 Medium</option>
+                <option value="high">🟠 High</option>
+                <option value="critical">🔴 Critical</option>
+              </select>
+            </div>
+            <div class="select-group">
+              <label for="categorySelect"><i class="fas fa-tag"></i> Category</label>
+              <select id="categorySelect">
+                <option value="Work">💼 Work</option>
+                <option value="Personal" selected>👤 Personal</option>
+                <option value="Health">❤️ Health</option>
+                <option value="Finance">💰 Finance</option>
+                <option value="Education">🎓 Education</option>
+                <option value="Shopping">🛒 Shopping</option>
+                <option value="Other">📌 Other</option>
+              </select>
+            </div>
+            <div class="select-group">
+              <label for="dueDateInput"><i class="fas fa-calendar"></i> Due</label>
+              <input type="date" id="dueDateInput" />
+            </div>
+            <button type="submit" class="btn-add" id="addBtn">
+              <i class="fas fa-plus"></i> Add Task
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Report Section -->
+      <section class="report-section hidden" id="reportSection">
+        <div class="report-header">
+          <h2><i class="fas fa-chart-simple"></i> Productivity Report</h2>
+          <div class="report-period">
+            <button class="period-btn active" data-period="week">Week</button>
+            <button class="period-btn" data-period="month">Month</button>
+            <button class="period-btn" data-period="all">All Time</button>
+          </div>
+        </div>
+
+        <!-- Summary Cards -->
+        <div class="report-summary">
+          <div class="report-stat-card">
+            <div class="rsc-icon" style="background: var(--accent-glow); color: var(--accent)">
+              <i class="fas fa-check"></i>
+            </div>
+            <div class="rsc-content">
+              <span class="rsc-number" id="rptTasksCompleted">0</span>
+              <span class="rsc-label">Tasks Done</span>
+            </div>
+          </div>
+          <div class="report-stat-card">
+            <div class="rsc-icon" style="background: var(--priority-low-bg); color: var(--priority-low)">
+              <i class="fas fa-clock"></i>
+            </div>
+            <div class="rsc-content">
+              <span class="rsc-number" id="rptPomodoros">0</span>
+              <span class="rsc-label">Pomodoros</span>
+            </div>
+          </div>
+          <div class="report-stat-card">
+            <div class="rsc-icon" style="background: rgba(240, 165, 0, 0.12); color: var(--priority-medium)">
+              <i class="fas fa-fire"></i>
+            </div>
+            <div class="rsc-content">
+              <span class="rsc-number" id="rptFocusMinutes">0</span>
+              <span class="rsc-label">Focus Min</span>
+            </div>
+          </div>
+          <div class="report-stat-card">
+            <div class="rsc-icon" style="background: var(--cat-work-bg); color: var(--cat-work)">
+              <i class="fas fa-percent"></i>
+            </div>
+            <div class="rsc-content">
+              <span class="rsc-number" id="rptCompletionRate">0%</span>
+              <span class="rsc-label">Rate</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Charts Grid -->
+        <div class="charts-grid">
+          <div class="chart-card">
+            <h3 class="chart-title"><i class="fas fa-calendar-day"></i> Tasks Completed</h3>
+            <div class="chart-wrapper">
+              <canvas id="tasksTrendChart" width="500" height="220"></canvas>
+              <div class="chart-empty" id="tasksTrendEmpty">
+                <i class="fas fa-chart-line"></i>
+                <p>No data yet</p>
+              </div>
+            </div>
+          </div>
+          <div class="chart-card">
+            <h3 class="chart-title"><i class="fas fa-tag"></i> By Category</h3>
+            <div class="chart-wrapper chart-wrapper-donut">
+              <canvas id="categoryChart" width="220" height="220"></canvas>
+              <div class="chart-empty" id="categoryChartEmpty">
+                <i class="fas fa-chart-pie"></i>
+                <p>No data yet</p>
+              </div>
+              <div class="chart-legend" id="categoryLegend"></div>
+            </div>
+          </div>
+          <div class="chart-card">
+            <h3 class="chart-title"><i class="fas fa-flag"></i> By Priority</h3>
+            <div class="chart-wrapper">
+              <canvas id="priorityChart" width="500" height="220"></canvas>
+              <div class="chart-empty" id="priorityChartEmpty">
+                <i class="fas fa-chart-bar"></i>
+                <p>No data yet</p>
+              </div>
+            </div>
+          </div>
+          <div class="chart-card">
+            <h3 class="chart-title"><i class="fas fa-clock"></i> Pomodoro Sessions</h3>
+            <div class="chart-wrapper">
+              <canvas id="pomodoroChart" width="500" height="220"></canvas>
+              <div class="chart-empty" id="pomodoroChartEmpty">
+                <i class="fas fa-chart-line"></i>
+                <p>No data yet</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tasks Section -->
+      <section class="tasks-section" id="tasksSection">
+        <div class="tasks-header">
+          <h2><i class="fas fa-tasks"></i> Tasks</h2>
+          <div class="tasks-sort">
+            <label for="sortSelect">Sort:</label>
+            <select id="sortSelect">
+              <option value="newest">Newest</option>
+              <option value="oldest">Oldest</option>
+              <option value="priority">Priority</option>
+              <option value="due-date">Due Date</option>
+              <option value="alphabetical">A-Z</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="tasks-container" id="tasksContainer">
+          <div class="empty-state" id="emptyState">
+            <div class="empty-icon"><i class="fas fa-clipboard-list"></i></div>
+            <h3>No tasks yet</h3>
+            <p>Add your first task above to get started!</p>
+          </div>
+          <div class="empty-state hidden" id="noResultsState">
+            <div class="empty-icon"><i class="fas fa-search"></i></div>
+            <h3>No matching tasks</h3>
+            <p>Try adjusting your filters or search query.</p>
+          </div>
+          <div class="task-list" id="taskList"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Task Detail Modal -->
+  <div class="modal-overlay" id="taskModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2><i class="fas fa-pen-to-square"></i> Edit Task</h2>
+        <button class="modal-close" id="modalClose"><i class="fas fa-times"></i></button>
+      </div>
+      <form class="modal-body" id="editForm">
+        <div class="form-group">
+          <label for="editTaskInput">Task</label>
+          <input type="text" id="editTaskInput" required />
+        </div>
+        <div class="form-row form-options">
+          <div class="select-group">
+            <label for="editPrioritySelect">Priority</label>
+            <select id="editPrioritySelect">
+              <option value="low">🟢 Low</option>
+              <option value="medium">🟡 Medium</option>
+              <option value="high">🟠 High</option>
+              <option value="critical">🔴 Critical</option>
+            </select>
+          </div>
+          <div class="select-group">
+            <label for="editCategorySelect">Category</label>
+            <select id="editCategorySelect">
+              <option value="Work">💼 Work</option>
+              <option value="Personal">👤 Personal</option>
+              <option value="Health">❤️ Health</option>
+              <option value="Finance">💰 Finance</option>
+              <option value="Education">🎓 Education</option>
+              <option value="Shopping">🛒 Shopping</option>
+              <option value="Other">📌 Other</option>
+            </select>
+          </div>
+          <div class="select-group">
+            <label for="editDueDateInput">Due Date</label>
+            <input type="date" id="editDueDateInput" />
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn-delete" id="deleteTaskBtn"><i class="fas fa-trash"></i> Delete</button>
+          <div class="modal-actions-right">
+            <button type="button" class="btn-cancel" id="modalCancel">Cancel</button>
+            <button type="submit" class="btn-save"><i class="fas fa-check"></i> Save</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
