@@ -1,6 +1,3 @@
-/* ============================================
-   TaskFlow - JavaScript Application Logic
-   ============================================ */
 
 class TaskFlow {
   constructor() {
@@ -19,9 +16,7 @@ class TaskFlow {
     this.init();
   }
 
-  // ============================================
-  // Initialization
-  // ============================================
+ 
   init() {
     this.loadTasks();
     this.cacheDOM();
@@ -34,7 +29,7 @@ class TaskFlow {
   }
 
   cacheDOM() {
-    // Form elements
+    
     this.taskForm = document.getElementById('taskForm');
     this.taskInput = document.getElementById('taskInput');
     this.prioritySelect = document.getElementById('prioritySelect');
@@ -42,25 +37,25 @@ class TaskFlow {
     this.dueDateInput = document.getElementById('dueDateInput');
     this.addBtn = document.getElementById('addBtn');
     
-    // Lists & containers
+    
     this.taskList = document.getElementById('taskList');
     this.emptyState = document.getElementById('emptyState');
     this.noResultsState = document.getElementById('noResultsState');
     this.tasksContainer = document.getElementById('tasksContainer');
     
-    // Filters
+    
     this.searchInput = document.getElementById('searchInput');
     this.sortSelect = document.getElementById('sortSelect');
     this.priorityFilterChips = document.querySelectorAll('#priorityFilters .chip');
     this.categoryFilterChips = document.querySelectorAll('#categoryFilters .chip');
     this.statusFilterChips = document.querySelectorAll('#statusFilters .chip');
     
-    // Stats
+    
     this.totalTasksEl = document.getElementById('totalTasks');
     this.completedTasksEl = document.getElementById('completedTasks');
     this.pendingTasksEl = document.getElementById('pendingTasks');
     
-    // Modal
+    
     this.taskModal = document.getElementById('taskModal');
     this.modalClose = document.getElementById('modalClose');
     this.modalCancel = document.getElementById('modalCancel');
@@ -71,34 +66,32 @@ class TaskFlow {
     this.editDueDateInput = document.getElementById('editDueDateInput');
     this.deleteTaskBtn = document.getElementById('deleteTaskBtn');
     
-    // Theme
+    
     this.themeOptions = document.getElementById('themeOptions');
     this.clearCompletedBtn = document.getElementById('clearCompletedBtn');
     
-    // Header
+    
     this.greetingEl = document.getElementById('greeting');
     this.dateDisplay = document.getElementById('dateDisplay');
     
-    // Toast
+    
     this.toastContainer = document.getElementById('toastContainer');
     
-    // Tab nav
+    
     this.tabNav = document.getElementById('tabNav');
     this.tasksSection = document.getElementById('tasksSection');
     this.reportSection = document.getElementById('reportSection');
   }
 
-  // ============================================
-  // Event Bindings
-  // ============================================
+
   bindEvents() {
-    // Add task
+    
     this.taskForm.addEventListener('submit', (e) => {
       e.preventDefault();
       this.addTask();
     });
 
-    // Search with debounce
+    
     let searchTimeout;
     this.searchInput.addEventListener('input', () => {
       clearTimeout(searchTimeout);
@@ -108,13 +101,13 @@ class TaskFlow {
       }, 200);
     });
 
-    // Sort
+    
     this.sortSelect.addEventListener('change', () => {
       this.filters.sort = this.sortSelect.value;
       this.render();
     });
 
-    // Priority filter chips
+    
     this.priorityFilterChips.forEach(chip => {
       chip.addEventListener('click', () => {
         this.priorityFilterChips.forEach(c => c.classList.remove('active'));
@@ -124,7 +117,7 @@ class TaskFlow {
       });
     });
 
-    // Category filter chips
+    
     this.categoryFilterChips.forEach(chip => {
       chip.addEventListener('click', () => {
         this.categoryFilterChips.forEach(c => c.classList.remove('active'));
@@ -134,7 +127,7 @@ class TaskFlow {
       });
     });
 
-    // Status filter chips
+    
     this.statusFilterChips.forEach(chip => {
       chip.addEventListener('click', () => {
         this.statusFilterChips.forEach(c => c.classList.remove('active'));
@@ -144,20 +137,20 @@ class TaskFlow {
       });
     });
 
-    // Modal close
+    
     this.modalClose.addEventListener('click', () => this.closeModal());
     this.modalCancel.addEventListener('click', () => this.closeModal());
     this.taskModal.addEventListener('click', (e) => {
       if (e.target === this.taskModal) this.closeModal();
     });
 
-    // Edit form submit
+    
     this.editForm.addEventListener('submit', (e) => {
       e.preventDefault();
       this.saveEdit();
     });
 
-    // Delete task from modal
+    
     this.deleteTaskBtn.addEventListener('click', () => {
       if (this.currentEditId !== null) {
         this.deleteTask(this.currentEditId);
@@ -165,7 +158,7 @@ class TaskFlow {
       }
     });
 
-    // Theme
+    
     this.themeOptions.addEventListener('click', (e) => {
       const btn = e.target.closest('.theme-btn');
       if (!btn) return;
@@ -175,12 +168,12 @@ class TaskFlow {
       this.updateThemeButtons(btn);
     });
 
-    // Clear completed
+    
     this.clearCompletedBtn.addEventListener('click', () => {
       this.clearCompleted();
     });
 
-    // Tab navigation
+    
     this.tabNav.addEventListener('click', (e) => {
       const btn = e.target.closest('.tab-btn');
       if (!btn) return;
@@ -195,7 +188,7 @@ class TaskFlow {
       }
     });
 
-    // Report period buttons
+    
     document.querySelector('.report-period')?.addEventListener('click', (e) => {
       const btn = e.target.closest('.period-btn');
       if (!btn) return;
@@ -207,7 +200,7 @@ class TaskFlow {
       }
     });
 
-    // Keyboard shortcuts
+    
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') this.closeModal();
       if (e.ctrlKey && e.key === 'k') {
@@ -217,9 +210,7 @@ class TaskFlow {
     });
   }
 
-  // ============================================
-  // Task CRUD
-  // ============================================
+
   addTask() {
     const text = this.taskInput.value.trim();
     if (!text) return;
@@ -239,10 +230,10 @@ class TaskFlow {
     this.render();
     this.taskForm.reset();
     this.taskInput.focus();
-    // Animate the newly added task
+    
     const firstTask = this.taskList.querySelector('.task-item');
     if (firstTask) {
-      // Trigger reflow to ensure animation plays
+      
       void firstTask.offsetWidth;
       firstTask.classList.add('animate-in');
     }
@@ -316,23 +307,21 @@ class TaskFlow {
     this.showToast(`Cleared ${completed.length} completed task(s)`, 'info');
   }
 
-  // ============================================
-  // Filtering & Sorting
-  // ============================================
+
   getFilteredTasks() {
     let filtered = [...this.tasks];
 
-    // Priority filter
+    
     if (this.filters.priority !== 'all-priority') {
       filtered = filtered.filter(t => t.priority === this.filters.priority);
     }
 
-    // Category filter
+    
     if (this.filters.category !== 'all-category') {
       filtered = filtered.filter(t => t.category === this.filters.category);
     }
 
-    // Status filter
+    
     if (this.filters.status !== 'all-status') {
       filtered = filtered.filter(t => {
         if (this.filters.status === 'completed') return t.completed;
@@ -340,7 +329,7 @@ class TaskFlow {
       });
     }
 
-    // Search
+    
     if (this.filters.search) {
       const q = this.filters.search;
       filtered = filtered.filter(t => 
@@ -350,7 +339,7 @@ class TaskFlow {
       );
     }
 
-    // Sort
+    
     const priorityOrder = { critical: 0, high: 1, medium: 2, low: 3 };
     
     switch (this.filters.sort) {
@@ -375,7 +364,7 @@ class TaskFlow {
         break;
     }
 
-    // Show incomplete tasks first
+    
     filtered.sort((a, b) => {
       if (a.completed === b.completed) return 0;
       return a.completed ? 1 : -1;
@@ -384,19 +373,17 @@ class TaskFlow {
     return filtered;
   }
 
-  // ============================================
-  // Rendering
-  // ============================================
+  
   render() {
     const filtered = this.getFilteredTasks();
     const hasTasks = this.tasks.length > 0;
     const hasResults = filtered.length > 0;
 
-    // Empty states
+    
     this.emptyState.classList.toggle('hidden', hasTasks);
     this.noResultsState.classList.toggle('hidden', hasTasks && hasResults || !hasTasks);
 
-    // Render tasks
+    
     this.taskList.innerHTML = '';
     if (hasResults) {
       filtered.forEach(task => {
@@ -407,7 +394,7 @@ class TaskFlow {
     this.updateStats();
     this.updateActiveFilterChips();
     
-    // Restore focused task highlight after re-render
+    
     if (this.pomodoro && this.pomodoro.focusedTaskId) {
       const focusedEl = document.querySelector(`[data-id="${this.pomodoro.focusedTaskId}"]`)?.closest('.task-item');
       if (focusedEl) focusedEl.classList.add('focused-task');
@@ -464,7 +451,7 @@ class TaskFlow {
       </div>
     `;
 
-    // Attach event listeners
+    
     const checkbox = item.querySelector('.task-checkbox');
     checkbox.addEventListener('click', (e) => {
       e.stopPropagation();
@@ -508,12 +495,12 @@ class TaskFlow {
   }
 
   updateActiveFilterChips() {
-    // Update priority filter chips visual state
+    
     this.priorityFilterChips.forEach(chip => {
       chip.classList.toggle('active', chip.dataset.filter === this.filters.priority);
     });
 
-    // Update category filter chips - but don't override clicks since we handle them
+    
     this.categoryFilterChips.forEach(chip => {
       chip.classList.toggle('active', chip.dataset.filter === this.filters.category);
     });
@@ -523,17 +510,13 @@ class TaskFlow {
     });
   }
 
-  // ============================================
-  // Modal
-  // ============================================
+
   closeModal() {
     this.taskModal.classList.remove('open');
     this.currentEditId = null;
   }
 
-  // ============================================
-  // Theme
-  // ============================================
+
   setTheme(theme) {
     document.documentElement.setAttribute('data-theme', theme);
     this.theme = theme;
@@ -559,9 +542,7 @@ class TaskFlow {
     }
   }
 
-  // ============================================
-  // Persistence
-  // ============================================
+
   saveTasks() {
     try {
       localStorage.setItem('taskflow-tasks', JSON.stringify(this.tasks));
@@ -579,9 +560,6 @@ class TaskFlow {
     }
   }
 
-  // ============================================
-  // Utilities
-  // ============================================
   updateGreeting() {
     const now = new Date();
     const hour = now.getHours();
@@ -646,9 +624,7 @@ class TaskFlow {
   }
 }
 
-/* ============================================
-   Pomodoro Timer
-   ============================================ */
+
 class PomodoroTimer {
   constructor(app) {
     this.app = app;
@@ -662,7 +638,7 @@ class PomodoroTimer {
     this.focusedTaskId = null;
     this.sessionsCompleted = this.loadSessions();
     this.totalFocusMinutes = this.loadFocusMinutes();
-    this.currentCycle = 0; // 0=focus, 1=short break, 2=focus, 3=short break...
+    this.currentCycle = 0; 
     this.audioCtx = null;
 
     this.cacheDOM();
@@ -687,15 +663,15 @@ class PomodoroTimer {
   }
 
   bindEvents() {
-    // Start
+    
     this.startBtn.addEventListener('click', () => this.start());
-    // Pause
+    
     this.pauseBtn.addEventListener('click', () => this.pause());
-    // Reset
+    
     this.resetBtn.addEventListener('click', () => this.reset());
-    // Skip
+   
     this.skipBtn.addEventListener('click', () => this.skip());
-    // Presets
+    
     this.presetBtns.forEach(btn => {
       btn.addEventListener('click', () => {
         if (this.isRunning) return;
@@ -721,7 +697,7 @@ class PomodoroTimer {
     this.focusedTaskId = taskId;
     this.pomodoroTaskName.textContent = task.text;
     
-    // Highlight the focused task
+    
     document.querySelectorAll('.task-item').forEach(el => el.classList.remove('focused-task'));
     const taskEl = document.querySelector(`[data-id="${taskId}"]`)?.closest('.task-item');
     if (taskEl) taskEl.classList.add('focused-task');
@@ -783,7 +759,7 @@ class PomodoroTimer {
 
   handleSessionEnd(skipped) {
     if (!this.isBreak) {
-      // Focus session ended
+      
       this.sessionsCompleted++;
       const focusMins = Math.floor((this.initialTotal - this.totalSeconds) / 60) || Math.floor(this.initialTotal / 60);
       this.totalFocusMinutes += focusMins;
@@ -797,7 +773,7 @@ class PomodoroTimer {
       
       this.playNotification();
 
-      // Auto-switch to break
+      
       const isLongBreak = this.sessionsCompleted % 4 === 0;
       const breakMinutes = isLongBreak ? 15 : 5;
       
@@ -811,7 +787,7 @@ class PomodoroTimer {
         this.app.showToast(isLongBreak ? '☕ Long break time! Take 15 minutes.' : '☕ Short break! Take 5 minutes.', 'info');
       }
       
-      // Update preset buttons
+      
       this.presetBtns.forEach(b => b.classList.remove('active', 'break-preset'));
       this.presetBtns.forEach(b => {
         if (parseInt(b.dataset.minutes) === breakMinutes) {
@@ -819,7 +795,7 @@ class PomodoroTimer {
         }
       });
     } else {
-      // Break ended - auto-switch back to focus
+      
       this.isBreak = false;
       this.minutes = 25;
       this.seconds = 0;
@@ -841,43 +817,43 @@ class PomodoroTimer {
     
     this.updateUI();
     
-    // Auto-start next session
+    
     if (!skipped) {
       this.start();
     }
   }
 
   updateUI() {
-    // Timer display
+    
     const m = String(this.minutes).padStart(2, '0');
     const s = String(this.seconds).padStart(2, '0');
     this.timerDisplay.textContent = `${m}:${s}`;
     
-    // Phase
+    
     this.phaseDisplay.textContent = this.isBreak ? 'Break' : 'Focus';
     
-    // Ring progress
-    const circumference = 2 * Math.PI * 88; // ≈ 553
+    
+    const circumference = 2 * Math.PI * 88; 
     const offset = this.initialTotal > 0 
       ? circumference * (1 - this.totalSeconds / this.initialTotal)
       : 0;
     this.ringProgress.style.strokeDashoffset = offset;
     
-    // Ring color
+    
     if (this.isBreak) {
       this.ringSvg.classList.add('break');
     } else {
       this.ringSvg.classList.remove('break');
     }
     
-    // Session count
+    
     this.sessionCount.textContent = `#${this.sessionsCompleted}`;
     
-    // Stats
+    
     this.completedSessionsEl.textContent = this.sessionsCompleted;
     this.totalFocusMinutesEl.textContent = this.totalFocusMinutes;
     
-    // Update document title
+    
     document.title = this.isRunning 
       ? `${m}:${s} - ${this.isBreak ? 'Break' : 'Focus'} | TaskFlow`
       : 'TaskFlow';
@@ -889,7 +865,7 @@ class PomodoroTimer {
         this.audioCtx = new (window.AudioContext || window.webkitAudioContext)();
       }
       
-      // Play a pleasant chime
+      
       const oscillator = this.audioCtx.createOscillator();
       const gainNode = this.audioCtx.createGain();
       oscillator.connect(gainNode);
@@ -905,10 +881,10 @@ class PomodoroTimer {
       oscillator.start(this.audioCtx.currentTime);
       oscillator.stop(this.audioCtx.currentTime + 0.8);
     } catch (e) {
-      // Audio not available, silently fail
+      
     }
 
-    // Also try browser notification
+    
     try {
       if (Notification.permission === 'granted') {
         new Notification('TaskFlow Pomodoro', {
@@ -919,11 +895,11 @@ class PomodoroTimer {
         Notification.requestPermission();
       }
     } catch (e) {
-      // Notifications not available
+      
     }
   }
 
-  // Persistence
+  
   loadSessions() {
     try {
       return parseInt(localStorage.getItem('taskflow-pomodoro-sessions')) || 0;
@@ -952,7 +928,7 @@ class PomodoroTimer {
     try {
       const history = JSON.parse(localStorage.getItem('taskflow-pomodoro-history') || '[]');
       history.push({ timestamp, minutes, taskId });
-      // Keep last 500 entries
+      
       if (history.length > 500) history.splice(0, history.length - 500);
       localStorage.setItem('taskflow-pomodoro-history', JSON.stringify(history));
     } catch {}
@@ -965,9 +941,7 @@ class PomodoroTimer {
   }
 }
 
-/* ============================================
-   Productivity Report & Charts
-   ============================================ */
+
 class ProductivityReport {
   constructor(app) {
     this.app = app;
@@ -981,13 +955,12 @@ class ProductivityReport {
     };
   }
 
-  // Resolve CSS custom property for Canvas (CSS vars don't work in Canvas)
   css(name, fallback) {
     return getComputedStyle(document.documentElement).getPropertyValue(name).trim() || fallback;
   }
 
   render() {
-    // Re-resolve theme colors each render
+    
     this.themeColors = {
       muted: this.css('--text-muted', '#6b6b8d'),
       secondary: this.css('--text-secondary', '#a0a0c0'),
@@ -1012,7 +985,7 @@ class ProductivityReport {
     return `rgba(${r}, ${g}, ${b}, ${alpha})`;
   }
 
-  // ========== Date Helpers ==========
+
   getPeriodStart() {
     const now = new Date();
     now.setHours(23, 59, 59, 999);
@@ -1022,7 +995,7 @@ class ProductivityReport {
     } else if (this.period === 'month') {
       d.setMonth(d.getMonth() - 1);
     } else {
-      d.setFullYear(2020); // far enough back
+      d.setFullYear(2020); 
     }
     d.setHours(0, 0, 0, 0);
     return d;
@@ -1043,7 +1016,6 @@ class ProductivityReport {
     return PomodoroTimer.loadSessionHistory().filter(h => new Date(h.timestamp) >= start);
   }
 
-  // ========== Summary Cards ==========
   updateSummaryCards() {
     const completed = this.getCompletedTasks().length;
     const history = this.getPomodoroHistory();
@@ -1057,7 +1029,6 @@ class ProductivityReport {
     document.getElementById('rptCompletionRate').textContent = `${rate}%`;
   }
 
-  // ========== Tasks Trend Chart ==========
   drawTasksTrend() {
     const canvas = document.getElementById('tasksTrendChart');
     const empty = document.getElementById('tasksTrendEmpty');
@@ -1083,7 +1054,7 @@ class ProductivityReport {
     const chartW = W - pad.left - pad.right;
     const chartH = H - pad.top - pad.bottom;
 
-    // Grid lines
+    
     ctx.strokeStyle = this.themeColors.border;
     ctx.lineWidth = 1;
     for (let i = 0; i <= 4; i++) {
@@ -1092,14 +1063,13 @@ class ProductivityReport {
       ctx.moveTo(pad.left, y);
       ctx.lineTo(W - pad.right, y);
       ctx.stroke();
-      // Labels
+   
       ctx.fillStyle = this.themeColors.muted;
       ctx.font = '10px Inter, sans-serif';
       ctx.textAlign = 'right';
       ctx.fillText(Math.round(maxVal - (maxVal / 4) * i), pad.left - 8, y + 4);
     }
 
-    // Bars
     const barW = Math.min(28, (chartW / data.length) * 0.6);
     const gap = (chartW - barW * data.length) / (data.length + 1);
     const baseY = pad.top + chartH;
@@ -1109,13 +1079,11 @@ class ProductivityReport {
       const h = (v / maxVal) * chartH;
       const y = baseY - h;
 
-      // Bar gradient
       const grad = ctx.createLinearGradient(x, y, x, baseY);
       grad.addColorStop(0, this.themeColors.accent);
       grad.addColorStop(1, this.hexToRgba(this.themeColors.accent, 0.3));
       ctx.fillStyle = grad;
 
-      // Rounded top
       const r = 3;
       ctx.beginPath();
       ctx.moveTo(x, baseY);
@@ -1127,7 +1095,6 @@ class ProductivityReport {
       ctx.closePath();
       ctx.fill();
 
-      // Value on top
       if (v > 0) {
         ctx.fillStyle = this.themeColors.secondary;
         ctx.font = '9px Inter, sans-serif';
@@ -1135,7 +1102,6 @@ class ProductivityReport {
         ctx.fillText(v, x + barW / 2, y - 6);
       }
 
-      // X-axis label
       if (data.length <= 12 || i % 2 === 0 || i === data.length - 1) {
         ctx.fillStyle = this.themeColors.muted;
         ctx.font = '9px Inter, sans-serif';
@@ -1146,7 +1112,6 @@ class ProductivityReport {
     });
   }
 
-  // ========== Category Donut Chart ==========
   drawCategoryChart() {
     const canvas = document.getElementById('categoryChart');
     const empty = document.getElementById('categoryChartEmpty');
@@ -1172,7 +1137,6 @@ class ProductivityReport {
       const sliceAngle = (count / total) * Math.PI * 2;
       const color = this.categoryColors[cat] || '#a0a0c0';
 
-      // Draw slice
       ctx.beginPath();
       ctx.arc(cx, cy, radius, startAngle, startAngle + sliceAngle);
       ctx.arc(cx, cy, innerR, startAngle + sliceAngle, startAngle, true);
@@ -1180,7 +1144,6 @@ class ProductivityReport {
       ctx.fillStyle = color;
       ctx.fill();
 
-      // Legend
       const li = document.createElement('div');
       li.className = 'legend-item';
       li.innerHTML = `<span class="legend-dot" style="background:${color}"></span>${cat} <span class="legend-value">${count}</span>`;
@@ -1189,7 +1152,6 @@ class ProductivityReport {
       startAngle += sliceAngle;
     });
 
-    // Center text
     ctx.fillStyle = this.themeColors.primary;
     ctx.font = 'bold 22px Inter, sans-serif';
     ctx.textAlign = 'center';
@@ -1200,7 +1162,6 @@ class ProductivityReport {
     ctx.fillText('done', cx, cy + 14);
   }
 
-  // ========== Priority Bar Chart ==========
   drawPriorityChart() {
     const canvas = document.getElementById('priorityChart');
     const empty = document.getElementById('priorityChartEmpty');
@@ -1230,12 +1191,10 @@ class ProductivityReport {
       const bw = (data[i] / maxVal) * chartW;
       const color = this.priorityColors[p];
 
-      // Bar background
       ctx.fillStyle = this.themeColors.tertiary;
       this.roundRect(ctx, x, y, chartW, barH, 4);
       ctx.fill();
 
-      // Bar fill
       if (bw > 0) {
         const grad = ctx.createLinearGradient(x, y, x + bw, y);
         grad.addColorStop(0, color);
@@ -1245,14 +1204,12 @@ class ProductivityReport {
         ctx.fill();
       }
 
-      // Label
       ctx.fillStyle = this.themeColors.secondary;
       ctx.font = '12px Inter, sans-serif';
       ctx.textAlign = 'right';
       ctx.textBaseline = 'middle';
       ctx.fillText(labels[p], x - 10, y + barH / 2);
 
-      // Value
       if (data[i] > 0) {
         ctx.fillStyle = '#fff';
         ctx.font = 'bold 12px Inter, sans-serif';
@@ -1263,7 +1220,6 @@ class ProductivityReport {
     });
   }
 
-  // ========== Pomodoro Chart ==========
   drawPomodoroChart() {
     const canvas = document.getElementById('pomodoroChart');
     const empty = document.getElementById('pomodoroChartEmpty');
@@ -1290,7 +1246,6 @@ class ProductivityReport {
     const chartW = W - pad.left - pad.right;
     const chartH = H - pad.top - pad.bottom;
 
-    // Grid lines
     ctx.strokeStyle = this.themeColors.border;
     ctx.lineWidth = 1;
     for (let i = 0; i <= 4; i++) {
@@ -1305,12 +1260,10 @@ class ProductivityReport {
       ctx.fillText(Math.round(maxVal - (maxVal / 4) * i), pad.left - 8, y + 4);
     }
 
-    // Line chart
     if (data.length > 0) {
       const stepX = chartW / (data.length - 1 || 1);
       const baseY = pad.top + chartH;
 
-      // Fill area
       ctx.beginPath();
       ctx.moveTo(pad.left, baseY);
       data.forEach((v, i) => {
@@ -1326,7 +1279,6 @@ class ProductivityReport {
       ctx.fillStyle = grad;
       ctx.fill();
 
-      // Line
       ctx.beginPath();
       data.forEach((v, i) => {
         const x = pad.left + i * stepX;
@@ -1338,7 +1290,6 @@ class ProductivityReport {
       ctx.lineJoin = 'round';
       ctx.stroke();
 
-      // Dots
       data.forEach((v, i) => {
         const x = pad.left + i * stepX;
         const y = baseY - (v / maxVal) * chartH;
@@ -1351,7 +1302,6 @@ class ProductivityReport {
         ctx.stroke();
       });
 
-      // X-axis labels
       data.forEach((v, i) => {
         if (dayLabels.length <= 12 || i % 2 === 0 || i === dayLabels.length - 1) {
           ctx.fillStyle = this.themeColors.muted;
@@ -1363,7 +1313,6 @@ class ProductivityReport {
     }
   }
 
-  // Manual roundRect for Canvas (for broader compatibility)
   roundRect(ctx, x, y, w, h, r) {
     ctx.beginPath();
     ctx.moveTo(x + r, y);
@@ -1378,13 +1327,11 @@ class ProductivityReport {
     ctx.closePath();
   }
 
-  // ========== Helpers ==========
   getDaysInPeriod() {
     const end = new Date();
     end.setHours(0, 0, 0, 0);
     
     if (this.period === 'week') {
-      // Daily: last 7 days
       const days = [];
       for (let i = 6; i >= 0; i--) {
         const d = new Date(end);
@@ -1395,7 +1342,6 @@ class ProductivityReport {
     }
     
     if (this.period === 'month') {
-      // Daily: last 30 days
       const days = [];
       for (let i = 29; i >= 0; i--) {
         const d = new Date(end);
@@ -1405,12 +1351,11 @@ class ProductivityReport {
       return days;
     }
     
-    // All time: weekly aggregation to avoid overcrowding
     const weeks = [];
     const weekStart = new Date(end);
-    weekStart.setDate(weekStart.getDate() - weekStart.getDay()); // Start of current week (Sunday)
+    weekStart.setDate(weekStart.getDate() - weekStart.getDay()); 
     const earliest = new Date(end);
-    earliest.setFullYear(earliest.getFullYear() - 2); // 2 years max
+    earliest.setFullYear(earliest.getFullYear() - 2);
     
     let cursor = new Date(weekStart);
     while (cursor >= earliest) {
@@ -1422,9 +1367,6 @@ class ProductivityReport {
   }
 }
 
-// ============================================
-// Initialize
-// ============================================
 document.addEventListener('DOMContentLoaded', () => {
   new TaskFlow();
 });
