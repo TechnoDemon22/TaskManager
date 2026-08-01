@@ -11,7 +11,6 @@
 </head>
 <body>
   <div class="app-container">
-    <!-- Sidebar -->
     <aside class="sidebar" id="sidebar">
       <div class="sidebar-header">
         <div class="logo">
@@ -92,7 +91,6 @@
       </button>
     </aside>
 
-    <!-- Main Content -->
     <main class="main-content">
       <header class="main-header">
         <div class="header-left">
@@ -107,13 +105,11 @@
         </div>
       </header>
 
-      <!-- Tab Navigation -->
       <div class="tab-nav" id="tabNav">
         <button class="tab-btn active" data-tab="tasks"><i class="fas fa-list-check"></i> Tasks</button>
         <button class="tab-btn" data-tab="report"><i class="fas fa-chart-simple"></i> Report</button>
       </div>
 
-      <!-- Pomodoro Timer -->
       <section class="pomodoro-section" id="pomodoroSection">
         <div class="pomodoro-card">
           <div class="pomodoro-left">
@@ -165,7 +161,6 @@
         </div>
       </section>
 
-      <!-- Add Task Form -->
       <section class="add-task-section">
         <form class="task-form" id="taskForm">
           <div class="form-row">
@@ -204,7 +199,6 @@
         </form>
       </section>
 
-      <!-- Report Section -->
       <section class="report-section hidden" id="reportSection">
         <div class="report-header">
           <h2><i class="fas fa-chart-simple"></i> Productivity Report</h2>
@@ -215,7 +209,6 @@
           </div>
         </div>
 
-        <!-- Summary Cards -->
         <div class="report-summary">
           <div class="report-stat-card">
             <div class="rsc-icon" style="background: var(--accent-glow); color: var(--accent)">
@@ -255,7 +248,6 @@
           </div>
         </div>
 
-        <!-- Charts Grid -->
         <div class="charts-grid">
           <div class="chart-card">
             <h3 class="chart-title"><i class="fas fa-calendar-day"></i> Tasks Completed</h3>
@@ -301,7 +293,6 @@
         </div>
       </section>
 
-      <!-- Tasks Section -->
       <section class="tasks-section" id="tasksSection">
         <div class="tasks-header">
           <h2><i class="fas fa-tasks"></i> Tasks</h2>
@@ -334,7 +325,6 @@
     </main>
   </div>
 
-  <!-- Task Detail Modal -->
   <div class="modal-overlay" id="taskModal">
     <div class="modal">
       <div class="modal-header">
@@ -384,7 +374,6 @@
     </div>
   </div>
 
-  <!-- Toast Notification -->
   <div class="toast-container" id="toastContainer"></div>
 
   <script src="app.js"></script>
